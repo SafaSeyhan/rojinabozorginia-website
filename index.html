@@ -253,7 +253,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--artery);
 .dock .btn.ghost{flex:0 0 auto}
 @media (min-width:900px){.dock{display:none}}
 footer{padding-block:28px calc(env(safe-area-inset-bottom,0px) + 100px);color:var(--mute);font-size:.86rem;border-top:1px solid var(--line);background:rgba(11,10,28,.7)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-grid{display:grid;gap:28px;padding-block:24px 32px}
+.foot-name{font-family:var(--f-display);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05;color:var(--bone);margin-bottom:6px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-links a{text-decoration:none;color:var(--bone);padding:6px 0;background:linear-gradient(90deg,var(--vein),var(--artery)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.foot-links a:hover{background-size:100% 1px}
+.foot-legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+@media (min-width:900px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;align-items:start}.foot-links{display:grid;grid-template-columns:1fr 1fr}}
+.links a.cur{color:var(--bone);background:rgba(244,237,229,.09)}
+.sheet a.cur{color:var(--artery)}
+.todo{border-bottom:1px dashed var(--mute)}
+.todo::after{content:"placeholder";margin-left:8px;font-size:.72rem;color:var(--mute);border:1px dashed var(--mute);border-radius:999px;padding:1px 7px;vertical-align:2px}
+@media (max-width:479px){.brand{gap:8px}.brand span{font-size:.92rem}.bar{gap:6px}}
 @media (min-width:900px){footer{padding-bottom:28px}}
 
 /* Phones: frosted-glass blur over a moving canvas is the costliest thing on the page, so use plain tinted panels there */
@@ -332,9 +343,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="readout"><span><b id="bpm">72</b>bpm</span><span data-l="en">Sinus rhythm</span><span data-l="tr">Sinüs ritmi</span></p>
       </div>
       <dl class="facts">
-        <div><dt data-n="640" data-suf="+">640+</dt><dd><span data-l="en">open-heart procedures</span><span data-l="tr">açık kalp ameliyatı</span></dd></div>
-        <div><dt data-n="14">14</dt><dd><span data-l="en">congress presentations</span><span data-l="tr">kongre sunumu</span></dd></div>
-        <div><dt data-n="9">9</dt><dd><span data-l="en">peer-reviewed papers</span><span data-l="tr">hakemli makale</span></dd></div>
+        <div><dt data-n="2027" data-from="2000">2027</dt><dd><span data-l="en">MD, Istanbul Aydın University</span><span data-l="tr">Tıp Doktoru, İstanbul Aydın Üniversitesi</span></dd></div>
+        <div><dt data-count="#rows li">7</dt><dd><span data-l="en">congresses and talks</span><span data-l="tr">kongre ve sunum</span></dd></div>
+        <div><dt data-count=".proc li">6</dt><dd><span data-l="en">types of heart and vessel surgery</span><span data-l="tr">kalp ve damar girişimi</span></dd></div>
         <div><dt data-n="4">4</dt><dd><span data-l="en">languages: Turkish, English, German, Persian</span><span data-l="tr">dil: Türkçe, İngilizce, Almanca, Farsça</span></dd></div>
       </dl>
     </div>
@@ -346,7 +357,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="about-grid">
         <figure class="depth" data-dir="1">
           <div class="depth-in">
-            <div class="ph"><img src="images/portrait.jpg" alt="Dr. Rojina Bozorginia presenting at Istanbul Aydın University" width="800" height="1000"></div>
+            <div class="ph"><img src="images/portrait-600.jpg" srcset="images/portrait-600.jpg 600w, images/portrait.jpg 800w" sizes="(min-width: 900px) 40vw, 90vw" decoding="async" alt="Dr. Rojina Bozorginia presenting at Istanbul Aydın University" width="800" height="1000"></div>
             <figcaption><span data-l="en">MD, Istanbul Aydın University, 2027</span><span data-l="tr">Tıp Doktoru, İstanbul Aydın Üniversitesi, 2027</span></figcaption>
           </div>
         </figure>
@@ -359,7 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <blockquote class="rv"><span data-l="en">Good surgery starts long before the first incision, with a patient who knows exactly what we are going to do together.</span><span data-l="tr">İyi bir ameliyat, ilk kesiden çok önce, birlikte ne yapacağımızı bilen bir hastayla başlar.</span></blockquote>
         <figure class="depth" data-dir="-1">
           <div class="depth-in">
-            <div class="ph"><img src="images/operating-room.jpg" alt="Dr. Rojina Bozorginia operating in theatre" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><img src="images/operating-room-600.jpg" srcset="images/operating-room-600.jpg 600w, images/operating-room.jpg 900w" sizes="(min-width: 900px) 40vw, 90vw" decoding="async" alt="Dr. Rojina Bozorginia operating in theatre" width="900" height="1200" loading="lazy"></div>
             <figcaption><span data-l="en">In theatre</span><span data-l="tr">Ameliyathanede</span></figcaption>
           </div>
         </figure>
@@ -454,8 +465,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="contact">
         <dl class="info rv">
           <div><dt><span data-l="en">Clinic</span><span data-l="tr">Muayenehane</span></dt><dd><span data-l="en">Cardiovascular Surgery Clinic, Florya, Istanbul, Türkiye</span><span data-l="tr">Kalp ve Damar Cerrahisi Kliniği, Florya, İstanbul, Türkiye</span></dd></div>
-          <div><dt><span data-l="en">Phone</span><span data-l="tr">Telefon</span></dt><dd><span id="phone">+90 212 000 00 00</span><button type="button" class="copy" data-copy="phone"><span data-l="en">Copy</span><span data-l="tr">Kopyala</span></button></dd></div>
-          <div><dt>E-mail</dt><dd><span id="email">appointments@example.com</span><button type="button" class="copy" data-copy="email"><span data-l="en">Copy</span><span data-l="tr">Kopyala</span></button></dd></div>
+          <div><dt><span data-l="en">Phone</span><span data-l="tr">Telefon</span></dt><dd><span id="phone" class="todo" title="Placeholder, replace with the real number">+90 212 000 00 00</span><button type="button" class="copy" data-copy="phone"><span data-l="en">Copy</span><span data-l="tr">Kopyala</span></button></dd></div>
+          <div><dt>E-mail</dt><dd><span id="email" class="todo" title="Placeholder, replace with the real address">appointments@example.com</span><button type="button" class="copy" data-copy="email"><span data-l="en">Copy</span><span data-l="tr">Kopyala</span></button></dd></div>
           <div><dt><span data-l="en">Languages</span><span data-l="tr">Diller</span></dt><dd><span data-l="en">Turkish, English, German, Persian</span><span data-l="tr">Türkçe, İngilizce, Almanca, Farsça</span></dd></div>
           <div><dt><span data-l="en">Consultation hours</span><span data-l="tr">Muayene saatleri</span></dt>
             <dd><span class="hours"><span data-l="en">Mon – Thu</span><span data-l="tr">Pzt – Per</span><span>14:00 – 18:00</span><span data-l="en">Saturday</span><span data-l="tr">Cumartesi</span><span>10:00 – 13:00</span></span></dd></div>
@@ -487,9 +498,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© Dr. <span class="nm-full">Rojina Bozorginia</span></span>
-    <span data-l="en">Demo website. Career details, publications and contact information are illustrative.</span>
-    <span data-l="tr">Demo web sitesi. Kariyer bilgileri, yayınlar ve iletişim bilgileri örnek amaçlıdır.</span>
+    <div class="foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Dr. <span class="nm-full">Rojina Bozorginia</span></p>
+        <p><span data-l="en">Cardiovascular surgeon in Istanbul</span><span data-l="tr">Kalp ve damar cerrahı, İstanbul</span></p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#about"><span data-l="en">About</span><span data-l="tr">Hakkında</span></a>
+        <a href="#expertise"><span data-l="en">Expertise</span><span data-l="tr">Uzmanlık</span></a>
+        <a href="#career"><span data-l="en">Career</span><span data-l="tr">Kariyer</span></a>
+        <a href="#conferences"><span data-l="en">Conferences</span><span data-l="tr">Kongreler</span></a>
+        <a href="#publications"><span data-l="en">Research</span><span data-l="tr">Araştırma</span></a>
+        <a href="#contact"><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+      </nav>
+      <p class="foot-clinic"><span data-l="en">Cardiovascular Surgery Clinic, Florya, Istanbul, Türkiye</span><span data-l="tr">Kalp ve Damar Cerrahisi Kliniği, Florya, İstanbul, Türkiye</span></p>
+    </div>
+    <div class="foot-legal">
+      <span>© Dr. <span class="nm-full">Rojina Bozorginia</span></span>
+      <span data-l="en">Demo website. Career details, publications and contact information are illustrative.</span>
+      <span data-l="tr">Demo web sitesi. Kariyer bilgileri, yayınlar ve iletişim bilgileri örnek amaçlıdır.</span>
+    </div>
   </div>
 </footer>
 
@@ -585,13 +613,25 @@ const LAND = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     rvs.forEach(el => io.observe(el));
   } else rvs.forEach(el => el.classList.add("in"));
 
+  // ---- Current section in the nav ----
+  const navLinks = $$(".links a, .sheet a");
+  if (window.IntersectionObserver) {
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("cur", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean).forEach(sec => spy.observe(sec));
+  }
+
   // ---- Count-up figures ----
   const facts = $$(".facts dt");
+  // Figures marked data-count are counted from the page itself, so they stay true when items are added or removed
+  facts.forEach(el => { if (el.dataset.count) { const c = $$(el.dataset.count).length; el.dataset.n = c; el.textContent = c; } });
   if (window.IntersectionObserver && !reduce) {
     const io2 = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; io2.unobserve(e.target);
-      const el = e.target, n = +el.dataset.n, suf = el.dataset.suf || "", t0 = performance.now(), dur = 1600;
-      (function tick(t){ const k = Math.min(1, (t - t0) / dur), v = Math.round(n * (1 - Math.pow(1 - k, 4))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(tick); })(t0);
+      const el = e.target, n = +el.dataset.n, n0 = +(el.dataset.from || 0), suf = el.dataset.suf || "", t0 = performance.now(), dur = 1600;
+      (function tick(t){ const k = Math.min(1, (t - t0) / dur), v = Math.round(n0 + (n - n0) * (1 - Math.pow(1 - k, 4))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(tick); })(t0);
     }), { threshold: .6 });
     facts.forEach(el => io2.observe(el));
   }
